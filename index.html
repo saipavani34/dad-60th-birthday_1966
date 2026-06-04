@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 60th Birthday Dad ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#f6d365,#fda085,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:650px;
+    max-height:85vh;
+    overflow-y:auto;
+
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(12px);
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    text-align:center;
+    color:white;
+    z-index:2;
+    position:relative;
+}
+h1{
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    margin-bottom:25px;
+}
+
+.btn{
+    border:none;
+    padding:14px 28px;
+    border-radius:30px;
+    cursor:pointer;
+    background:white;
+    color:#ff5a8a;
+    font-weight:bold;
+    font-size:1rem;
+    margin-top:15px;
+}
+
+.hidden{
+    display:none;
+}
+
+.message-box{
+    margin-top:25px;
+    text-align:left;
+    background:rgba(255,255,255,.15);
+    padding:20px;
+    border-radius:15px;
+    line-height:1.8;
+}
+
+.balloon{
+    position:absolute;
+    font-size:35px;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+.footer{
+    margin-top:20px;
+    font-size:1.1rem;
+    font-weight:bold;
+}
+.confetti{
+    position:fixed;
+    top:-20px;
+    z-index:9999;
+    opacity:1;
+}
+
+@keyframes confettiFall{
+    to{
+        transform:
+        translateY(110vh)
+        rotate(1080deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="Nannaku - Sagar _ Devi Sri Prasad _ Telugu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+    <h1>🎉 Happy 60th Birthday Daddy 🎉</h1>
+
+    <p class="subtitle">
+        Celebrating 60 Wonderful Years of Love, Wisdom & Kindness ❤️
+    </p>
+
+    <p>
+        Dear Daddy,<br><br>
+
+        Today is not just your birthday,
+        it's a celebration of the beautiful life you've built,
+        the countless hearts you've touched,
+        and the endless love you've given us.
+    </p>
+
+    <button class="btn" onclick="showMessage()">
+        🎁 Open Birthday Wishes
+    </button>
+
+    <div id="wishSection" class="hidden">
+
+        <div class="message-box">
+
+            👨‍🏫 <b>Best Teacher</b><br>
+            You taught me that success comes from hard work,
+            honesty and kindness.<br><br>
+
+            👦 <b>Best Son</b><br>
+            Your love and respect for family inspire everyone around you.<br><br>
+
+            👨‍👧‍👦 <b>Best Father</b><br>
+            My first hero,
+            strongest support,
+            and forever inspiration.<br><br>
+
+            👨‍👩‍👧 <b>Best Brother</b><br>
+            Always dependable,
+            caring,
+            loving and supportive.<br><br>
+
+            ❤️ <b>Great Human Being</b><br>
+            Your kindness,
+            humility,
+            generosity,
+            and compassion make you truly special.<br><br>
+
+            Thank you for every sacrifice,
+            every smile,
+            every lesson,
+            and every beautiful memory.<br><br>
+
+
+        </div>
+
+        <div class="footer">
+            Ti Amo Daddy ❤️<br><br>
+            Happy Happy 60th Birthday 🎂✨<br><br>
+            Love You Forever ❤️
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+
+function showMessage(){
+
+    document.getElementById("wishSection")
+            .classList.remove("hidden");
+	
+
+    const music =
+        document.getElementById("bgMusic");
+
+    music.play().catch(()=>{});
+
+    createConfetti();
+}
+
+function createConfetti(){
+
+    const colors=[
+        "#ff4d6d",
+        "#ffd60a",
+        "#4cc9f0",
+        "#06d6a0",
+        "#ffffff",
+        "#f72585",
+        "#7209b7",
+        "#ff9f1c"
+    ];
+
+    for(let i=0;i<250;i++){
+
+        const confetti =
+            document.createElement("div");
+
+        confetti.className="confetti";
+
+        confetti.style.left =
+            Math.random()*100+"vw";
+
+        confetti.style.width =
+            (6+Math.random()*10)+"px";
+
+        confetti.style.height =
+            (6+Math.random()*10)+"px";
+
+        confetti.style.background =
+            colors[Math.floor(
+            Math.random()*colors.length)];
+
+        confetti.style.borderRadius =
+            Math.random()>0.5?"50%":"0";
+
+        confetti.style.animation =
+            `confettiFall ${
+            3+Math.random()*4
+            }s linear forwards`;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },7000);
+    }
+}
+
+/* Floating balloons, hearts, stars */
+
+setInterval(()=>{
+
+    const item =
+        document.createElement("div");
+
+    item.className="balloon";
+
+    const icons=[
+        "🎈",
+        "🎉",
+        "⭐",
+        "❤️",
+        "🎂",
+        "✨",
+        "🥳"
+    ];
+
+    item.innerHTML=
+        icons[Math.floor(
+        Math.random()*icons.length)];
+
+    item.style.left =
+        Math.random()*100+"vw";
+
+    item.style.fontSize =
+        (25+Math.random()*25)+"px";
+
+    document.body.appendChild(item);
+
+    setTimeout(()=>{
+        item.remove();
+    },10000);
+
+},500);
+
+/* Auto confetti every 15 seconds */
+
+setInterval(()=>{
+    createConfetti();
+},15000);
+
+
+</script>
+
+</body>
+</html>
